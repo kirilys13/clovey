@@ -68,17 +68,18 @@ and offline preview are available in [BRAND.md](BRAND.md) and
   Built the per-user Windows x64 installer with the Qt license and source notices.
   [Verification register](VERIFICATION.md#stage-3-desktop-checks).
 
-## First publication preparation
+## First publication
 
 - Prepared the Waypoint profile avatar, English repository description, topics
-  and source-only alpha release notes. The project owner reports that the
-  empty public repository `kirilys13/clovey` is ready for the first push.
+  and source-only alpha release notes. The project owner uploaded the source to
+  `kirilys13/clovey` through the browser and added the hidden configuration files
+  there. The local and GitHub branches have separate histories.
   [Publication guide](PUBLISHING.ru.md) · [Draft GitHub copy](GITHUB_RELEASE_DRAFT.md).
 
 ## What is pending
 
-- The GitHub Actions matrix is pending its first hosted run. The repository has no
-  configured remote.
+- Passing hosted GitHub Actions checks across the three platforms remain to be
+  confirmed.
 - Name and trademark clearance remain open for public release. A manual
   Windows Narrator reading session and a clean-machine deployment check
   remain open.

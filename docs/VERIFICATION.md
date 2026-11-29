@@ -8,8 +8,9 @@
   converge for the given ratio. A check disabled by the caller or outside
   numerical range also reports `unverified`. A completed disagreement has
   check status `failed` and passport status `unverified`.
-- **Hosted CI.** This repository is local and has no GitHub remote. A hosted run
-  is needed to verify the Windows, Linux and macOS matrix.
+- **Hosted CI.** The project owner uploaded the source through GitHub's web
+  interface. Passing hosted checks on Windows, Linux and macOS remain to be
+  confirmed.
 - **Full AI generation.** The pure Python converter is verified separately.
   The existing CUDA inference workflow and generation performance are pending a
   separate AI-stage validation. The local CUDA wheel could not load its native DLL.
@@ -125,7 +126,7 @@ example and a legacy solver case with SciPy and Hypothesis imports blocked.
 | Themes, Waypoint and scaling | The native window loaded the bundled Inter, both impressions of Waypoint and the optional SVG grid. The desktop was rendered in dark and light mode. At 700 × 540 with 200% text, the form used vertical scrolling and kept the passport in view. | verified |
 | Contrast | The shared text and control tokens passed the WCAG 2.2 contrast thresholds in `python design/build_assets.py --check`. Minimum text ratios were 6.38:1 dark and 5.41:1 light. The optional grid is static and decorative. | verified |
 | Keyboard and screen reader support | Qt integration tests moved focus with Tab, opened the calculation with Space, and submitted with Enter. Windows UI Automation drove the calculation and read the verified status from the accessible name. Narrator speech remains unverified. | cross-checked |
-| Offline Windows bundle | PyInstaller and NSIS produced a 21.8 MB installer with separate Qt files and source notices. Installed and removed it in an isolated directory on Windows 10 x64. Windows registered the Start menu shortcut and removed it on uninstall. The installed cloveY window calculated successfully through UI Automation. Inspection of its PID found no TCP or UDP endpoints. | verified |
+| Offline Windows bundle | A local PyInstaller and NSIS build produced a 21.8 MB unsigned installer with separate Qt files and source notices. The installer is unpublished. Installed and removed it in an isolated directory on Windows 10 x64. Windows registered the Start menu shortcut and removed it on uninstall. The installed cloveY window calculated successfully through UI Automation. Inspection of its PID found no TCP or UDP endpoints. | verified |
 | Regression checks | Windows Python 3.13.2 passed all 162 tests with the optional converter available. Ruff, mypy, actionlint and the design asset check passed. The Python source archive and wheel also built successfully. | verified |
 
 ### Stage 3 review

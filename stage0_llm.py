@@ -5,9 +5,13 @@ from __future__ import annotations
 import json
 from contextlib import ExitStack
 from pathlib import Path
+from typing import TYPE_CHECKING, cast
 
 from model_schema import JSON_SCHEMA
 from telemetry import NvidiaMemory, STAGE0_BUDGET_BYTES, TelemetryError
+
+if TYPE_CHECKING:
+    from llama_cpp import CreateCompletionResponse
 
 
 class Stage0Error(RuntimeError):
@@ -133,7 +137,8 @@ class Stage0LLM:
                 max_tokens=min(1200, self._n_ctx - len(prompt)),
                 repeat_penalty=1.0, stop=["<|im_end|>"], stream=False,
             )
-            text = response["choices"][0]["text"]
+            # stream=False requests a single response from llama-cpp-python.
+            text = cast("CreateCompletionResponse", response)["choices"][0]["text"]
         except Stage0Error:
             raise
         except Exception as exc:

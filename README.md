@@ -8,6 +8,10 @@
 > The software is provided without warranties under section 7 of the
 > [Apache License 2.0](LICENSE).
 
+**Early alpha.** The formulas have tests and documented sources.
+A professional physicist has yet to review them.
+[Verification register](docs/VERIFICATION.md).
+
 [Читать README на русском](README.ru.md)
 
 cloveY is an open-source project for local, verifiable aerospace engineering calculations.
@@ -21,14 +25,11 @@ calculation library with result passports and the original exact polynomial
 equation checker. All three work locally. The experimental translator requires
 a separately installed local CUDA backend and GGUF model.
 
-## Windows desktop application
+## Run the Windows desktop app from source
 
-Run `clovey-setup-x64.exe` to install for your Windows account and open **cloveY**
-from the Start menu. The installed application works offline without a Python
-installation. The installer produced by this repository is unsigned.
-
-From a source checkout, install once and start the application with one command
-each. Use the same Windows Python for both commands.
+Open PowerShell in the source folder with Python 3.11 or later. A virtual
+environment is recommended. The first command installs the dependencies.
+The app runs offline after installation.
 
 ```powershell
 python -m pip install -e ".[desktop]"
@@ -45,6 +46,9 @@ and preferences are stored under
 The optional warped grid is static in both color themes.
 
 ## Build the Windows installer
+
+The Windows installer is currently unpublished. You can build an unsigned
+installer locally using the steps below.
 
 Use x64 Windows Python and [NSIS 3.13](https://nsis.sourceforge.io/Download).
 Run from the repository root. If `makensis.exe` is outside `PATH`, pass its full

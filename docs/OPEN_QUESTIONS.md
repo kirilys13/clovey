@@ -3,7 +3,7 @@
 | Question | Who can resolve it | When |
 | --- | --- | --- |
 | What name should be used for project copyright attribution? Does the owner have permission to publish all inherited prototype source? | Project owner, with a licensing lawyer if ownership is unclear | Before public release |
-| Does a hosted GitHub Actions job pass on all three configured platforms? | Repository maintainer with access to the target GitHub repository | Once a remote is available |
+| Does a hosted GitHub Actions job pass on all three configured platforms? | Repository maintainer with access to the target GitHub repository | Check the Actions tab after uploading the workflow |
 | Does the existing CUDA-backed translator load and generate valid bounded output with the target GGUF on a supported machine? | Maintainer with a working local CUDA build | During the optional AI stage |
 
 ## Resolved: pytest temporary directory on Windows
@@ -40,5 +40,5 @@ A trademark clearance requires a separate legal review.
 | Check | Result |
 | --- | --- |
 | PyPI distribution `clovey` | The [JSON endpoint](https://pypi.org/pypi/clovey/json) and [Simple API endpoint](https://pypi.org/simple/clovey/) each returned HTTP 404. No public distribution appeared under that name. PyPI applies additional [rules at publication](https://docs.pypi.org/project-management/choosing-a-name/), so the responses give public lookup status only. |
-| GitHub account and repository | The top-level [profile address](https://github.com/clovey) belongs to an existing account. The [public repository search](https://api.github.com/search/repositories?q=clovey%20in%3Aname) returned ten results and zero exact name matches on the check date. The project owner subsequently reported that the empty public repository `kirilys13/clovey` has been created. The local checkout has no configured remote. |
+| GitHub account and repository | The top-level [profile address](https://github.com/clovey) belongs to an existing account. The [public repository search](https://api.github.com/search/repositories?q=clovey%20in%3Aname) returned ten results and zero exact name matches on the check date. The project owner subsequently reported that the source was uploaded to the public repository `kirilys13/clovey` via the browser. |
 | Public product overlap | An [iPhone and iPad entertainment app](https://apps.apple.com/us/app/clovey/id819359123) uses the same name for a talking four-leaf clover. [Nubis Systems](https://nubissystems.com/) uses the same name for a restaurant phone assistant. The App Store listing overlaps in both name and clover imagery. |

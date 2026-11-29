@@ -6,6 +6,10 @@
 > Программа предоставляется без гарантий в соответствии с разделом 7
 > [лицензии Apache 2.0](LICENSE).
 
+**Статус проекта — ранняя альфа-версия.** У формул есть тесты и документированные
+источники. Проверку профессиональным физиком ещё предстоит провести.
+[Реестр проверки](docs/VERIFICATION.md).
+
 [English README](README.md)
 
 cloveY выполняет орбитальные расчёты локально. Паспорт показывает формулу,
@@ -17,12 +21,12 @@ cloveY выполняет орбитальные расчёты локально
 ## Запуск на Windows из исходников
 
 Откройте PowerShell в папке проекта. Требуется Python версии 3.11 или новее.
-Первый шаг загружает зависимости. Приложение после установки работает офлайн.
+Рекомендуется виртуальное окружение. Первая команда устанавливает зависимости.
+Приложение после установки работает офлайн.
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[desktop]"
-.\.venv\Scripts\python.exe -m clovey
+python -m pip install -e ".[desktop]"
+python -m clovey
 ```
 
 В верхней панели выберите **Русский**, тему и размер текста. В небольшом окне
@@ -30,9 +34,14 @@ python -m venv .venv
 История и настройки хранятся в
 `%LOCALAPPDATA%\clovey`.
 
+Установщик Windows пока не публикуется. Его можно собрать самостоятельно
+по [инструкции для Windows](README.md#build-the-windows-installer).
+Полученный файл `.exe` будет без цифровой подписи.
+
 ## Проверка проекта
 
 ```powershell
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev,desktop]"
 .\.venv\Scripts\python.exe -m pytest
 .\.venv\Scripts\python.exe -m ruff check .
@@ -42,8 +51,7 @@ python -m venv .venv
 ```
 
 В Linux и macOS используйте `python3 -m venv .venv`, затем `.venv/bin/python`
-и зависимости `.[dev]` для проверок ядра. Сборка установщика описана в
-[английском README](README.md#build-the-windows-installer).
+и зависимости `.[dev]` для проверок ядра.
 
 ## Документы
 
