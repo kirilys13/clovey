@@ -1,0 +1,40 @@
+name: Incorrect formula or numerical result
+description: Report a formula, constant, unit conversion or numerical discrepancy.
+title: "[Formula] "
+body:
+  - type: input
+    id: formula
+    attributes:
+      label: Calculation and cloveY version
+      placeholder: Circular orbital speed, version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Input values, units and observed result
+      description: Use a synthetic case or redact personal and flight-sensitive details.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result and tolerance
+      description: Give the expected numbers with units and describe any assumptions.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: URL of the independent source
+      description: Link to the published reference, dataset or the publisher page for a printed book.
+      placeholder: https://example.org/reference
+    validations:
+      required: true
+  - type: input
+    id: locator
+    attributes:
+      label: Exact location in the source
+      placeholder: Edition, chapter, page, equation or dataset row
+    validations:
+      required: true
