@@ -9,6 +9,7 @@ from pathlib import Path
 from time import perf_counter
 from typing import Any, Protocol
 
+from model_schema import ModelDepthError
 from stage0_llm import Stage0Error, Stage0LLM
 from stage1_math_engine import ModelError, solve_model
 
@@ -40,7 +41,7 @@ def parse_translation(raw: str) -> dict:
     try:
         obj = json.loads(raw, object_pairs_hook=_unique_keys, parse_constant=_reject_nonfinite)
     except RecursionError as exc:
-        raise ValueError("Превышена глубина вложенности JSON.") from exc
+        raise ModelError("schema_error", "Превышена глубина вложенности JSON.") from exc
     if not isinstance(obj, dict):
         raise ValueError("Верхний уровень JSON должен быть объектом.")
     return obj
@@ -87,21 +88,21 @@ def run_query(translator: Translator, query: str, max_attempts: int = 3) -> dict
         try:
             try:
                 model = parse_translation(draft)
+                attempt["model"] = model
+                result = solve_model(model)
+            except ModelError as exc:
+                if isinstance(exc.__cause__, ModelDepthError):
+                    attempt["model"] = None
+                error = {"code": exc.code, "message": str(exc), "details": exc.details}
             except ValueError as exc:
                 error = {"code": "invalid_json", "message": str(exc)}
             else:
-                attempt["model"] = model
-                try:
-                    result = solve_model(model)
-                except ModelError as exc:
-                    error = {"code": exc.code, "message": str(exc), "details": exc.details}
-                else:
-                    return {
-                        "status": "solved",
-                        "result": result,
-                        "error": None,
-                        "attempts": attempts,
-                    }
+                return {
+                    "status": "solved",
+                    "result": result,
+                    "error": None,
+                    "attempts": attempts,
+                }
         finally:
             attempt["stage1_seconds"] = perf_counter() - started
 

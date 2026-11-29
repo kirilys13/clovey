@@ -17,6 +17,7 @@ desktop = ["PySide6-Essentials==6.11.2"]
 windows-build = ["PySide6-Essentials==6.11.2", "pyinstaller==6.22.3"]
 dev = [
     "hypothesis==6.131.9",
+    "jsonschema==4.26.0",
     "mypy==1.19.1",
     "pytest==9.0.2",
     "ruff==0.15.4",
@@ -48,17 +49,21 @@ addopts = "-ra --strict-config --strict-markers"
 
 [tool.ruff]
 line-length = 100
+required-version = "==0.15.4"
 target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["conftest", "stage1_math_engine"]
 
 [tool.ruff.lint.per-file-ignores]
 "stage0_llm.py" = ["I001"]
 "telemetry.py" = ["I001"]
 
 [tool.ruff.format]
-# These original modules are intentionally preserved byte for byte.
+# Keep the inherited modules outside automatic formatting.
 exclude = ["stage0_llm.py", "telemetry.py"]
 
 [tool.mypy]

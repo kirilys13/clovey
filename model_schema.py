@@ -55,10 +55,35 @@ JSON_SCHEMA = _record(
     }
 )
 _VALIDATOR = Draft202012Validator(JSON_SCHEMA)
+_DEPTH_ERROR = "$: Model exceeds the supported nesting depth."
+
+
+class ModelDepthError(ValueError):
+    """The input is too deeply nested for safe schema diagnostics."""
+
+
+def _check_container_depth(value: object, remaining: int) -> None:
+    if isinstance(value, dict):
+        children = iter(value.values())
+    elif isinstance(value, (list, tuple)):
+        children = iter(value)
+    else:
+        return
+
+    if remaining == 0:
+        raise ModelDepthError(_DEPTH_ERROR)
+    for child in children:
+        _check_container_depth(child, remaining - 1)
 
 
 def validate_structure(model: object) -> None:
     """Raise ValueError with the first failing JSON path and a bounded diagnostic."""
-    error = next(_VALIDATOR.iter_errors(model), None)
-    if error:
-        raise ValueError(f"{error.json_path}: {error.message[:350]}")
+    try:
+        # The schema allows a root object, arrays of records, then scalar fields.
+        # Reject deeper containers before jsonschema can render them in a message.
+        _check_container_depth(model, remaining=3)
+        error = next(_VALIDATOR.iter_errors(model), None)
+        if error:
+            raise ValueError(f"{error.json_path}: {error.message[:350]}")
+    except RecursionError:
+        raise ModelDepthError(_DEPTH_ERROR) from None

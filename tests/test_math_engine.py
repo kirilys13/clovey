@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import pytest
-from conftest import model, variable
 
 import stage1_math_engine as engine
+from conftest import model, variable
 from stage1_math_engine import ModelError, solve_model
 
 
@@ -157,6 +157,16 @@ def test_deep_invalid_model_is_reported_as_schema_error(simple_model: dict) -> N
         nested = [nested]
     simple_model["equations"][0]["lhs"] = nested
     with pytest.raises(ModelError, match="^schema_error:"):
+        solve_model(simple_model)
+
+
+def test_recursive_schema_diagnostic_is_reported_as_schema_error(simple_model: dict) -> None:
+    class RecursiveValue:
+        def __repr__(self) -> str:
+            return repr(self)
+
+    simple_model["equations"][0]["lhs"] = RecursiveValue()
+    with pytest.raises(ModelError, match=r"^schema_error: \$: Model exceeds .* depth\.$"):
         solve_model(simple_model)
 
 

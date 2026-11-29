@@ -1,5 +1,23 @@
 # Engineering decisions
 
+## CI tool versions and import grouping
+
+The `dev` extra pins Ruff, mypy, pytest, Hypothesis and SciPy. It now also
+pins jsonschema to 4.26.0 so CI and local checks use the same validator.
+The runtime install retains the supported jsonschema version range. Run the
+checks from the environment where the `dev` extra was installed. Ruff
+also checks its own version against the configured pin.
+
+Ruff treats `conftest` and `stage1_math_engine` as first-party imports.
+With Ruff 0.15.4 and both `conftest.py` files present, automatic detection
+classified both imports as first-party and reproduced I001. With only
+`tests/conftest.py` present, automatic detection classified `conftest` as
+third-party and accepted the old import block. Explicit classification keeps
+the grouping stable across checkout layouts.
+
+The CI pytest step sets Qt's offscreen platform so the Windows job can
+construct desktop widgets without depending on an interactive Windows session.
+
 ## Stage 3 review
 
 - Assign unique project-local pytest directories per invocation. A fixed

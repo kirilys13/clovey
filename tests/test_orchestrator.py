@@ -74,6 +74,26 @@ def test_translation_parser_rejects_non_contract_input(raw: str) -> None:
         parse_translation(raw)
 
 
+def test_offline_query_reports_deep_model_as_schema_error() -> None:
+    draft = '{"goal":' + "[" * 2_000 + "0" + "]" * 2_000 + "}"
+    report = run_query(StubTranslator(draft), "Find x", max_attempts=1)
+    assert report["status"] == "error"
+    assert report["error"]["code"] == "schema_error"
+    assert len(report["error"]["message"]) < 100
+    assert report["attempts"][0]["model"] is None
+    json.dumps(report, ensure_ascii=False, indent=2)
+
+
+def test_offline_query_reports_decoder_recursion_as_schema_error(monkeypatch) -> None:
+    def reject_depth(*args, **kwargs) -> None:
+        raise RecursionError("decoder recursion limit reached")
+
+    monkeypatch.setattr(json, "loads", reject_depth)
+    report = run_query(StubTranslator("{}"), "Find x", max_attempts=1)
+    assert report["error"]["code"] == "schema_error"
+    assert "decoder recursion limit reached" not in report["error"]["message"]
+
+
 def test_missing_model_fails_before_loading_optional_backend(tmp_path, monkeypatch) -> None:
     monkeypatch.setitem(sys.modules, "llama_cpp", None)
     with pytest.raises(Stage0Error, match="GGUF"):
