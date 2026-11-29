@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clovey"
+version = "0.1.0.dev0"
+description = "Offline prototype for verifiable engineering calculations"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+desktop = ["PySide6-Essentials==6.11.2"]
+windows-build = ["PySide6-Essentials==6.11.2", "pyinstaller==6.22.3"]
+dev = [
+    "hypothesis==6.131.9",
+    "mypy==1.19.1",
+    "pytest==9.0.2",
+    "ruff==0.15.4",
+    "scipy==1.16.3",
+]
+
+[tool.setuptools]
+include-package-data = false
+packages = ["clovey"]
+py-modules = [
+    "model_schema",
+    "model_syntax",
+    "orchestrator",
+    "stage0_llm",
+    "stage1_math_engine",
+    "telemetry",
+]
+
+[tool.setuptools.package-data]
+clovey = ["formulas.json", "constants.json", "desktop_assets/*"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-config --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"stage0_llm.py" = ["I001"]
+"telemetry.py" = ["I001"]
+
+[tool.ruff.format]
+# These original modules are intentionally preserved byte for byte.
+exclude = ["stage0_llm.py", "telemetry.py"]
+
+[tool.mypy]
+# Match the running interpreter and the third-party stubs it installs.
+files = [
+    "clovey",
+    "design/build_assets.py",
+    "model_schema.py",
+    "model_syntax.py",
+    "orchestrator.py",
+    "packaging/windows_assets.py",
+    "stage0_llm.py",
+    "stage1_math_engine.py",
+    "telemetry.py",
+    "tools/wddm_probe.py",
+]
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["jsonschema", "llama_cpp", "psutil", "pynvml", "sympy", "PySide6.*"]
+ignore_missing_imports = true

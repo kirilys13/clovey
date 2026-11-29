@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "formulas": [
+    {
+      "id": "rocket_equation",
+      "evidence": {"numerical_test": "tests/test_orbital_module.py::test_rocket_against_mass_integral_and_specific_impulse", "published_test": "tests/test_orbital_references.py::test_rocket_openstax_worked_example", "published_source": "OpenStax, College Physics, §8.7, Eqs. 8.80–8.82"},
+      "version": 1,
+      "name": "Ideal rocket equation",
+      "equation": "delta_v = c * ln(m_initial / m_final); c = g0 * I_sp when specific impulse is supplied",
+      "inputs": [
+        {"id": "initial_mass", "unit": "kg", "dimension": "[mass]"},
+        {"id": "final_mass", "unit": "kg", "dimension": "[mass]"},
+        {"id": "exhaust_velocity", "unit": "m/s", "dimension": "[length] / [time]", "optional": true},
+        {"id": "specific_impulse", "unit": "s", "dimension": "[time]", "optional": true}
+      ],
+      "outputs": [{"id": "delta_v", "unit": "m/s", "dimension": "[length] / [time]"}],
+      "assumptions": ["Constant effective exhaust velocity.", "No gravity or aerodynamic losses.", "Ideal speed increment along the thrust direction."],
+      "applicability": ["Initial mass is at least final mass, and both are positive.", "Supply exactly one positive exhaust velocity or specific impulse.", "Equal masses imply zero speed increment."],
+      "sources": [
+        {"author": "NASA Glenn Research Center", "title": "Beginner's Guide to Aeronautics", "locator": "Ideal Rocket Equation, equivalent exit velocity and mass ratio", "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/", "accessed": "2026-11-28"},
+        {"author": "Bryan Weber", "title": "Orbital Mechanics & Astrodynamics", "locator": "Orbital Maneuvers, Impulsive Maneuvers, ideal rocket equation", "url": "https://orbital-mechanics.space/orbital-maneuvers/impulsive-maneuvers/", "version_url": "https://github.com/bryanwweber/orbital-mechanics-notes/blob/540b3216e4fbbd46c5850d12ebd3b9814dd518d4/chapters/orbital-maneuvers/impulsive-maneuvers.md", "accessed": "2026-11-28"}
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "circular_speed",
+      "evidence": {"numerical_test": "tests/test_orbital_module.py::test_circular_speed_against_periodic_shooting", "published_test": "tests/test_orbital_references.py::test_circular_speed_curtis_worked_examples", "published_source": "Curtis, 1st ed., Examples 2.3 and 6.3(a), pp. 53–54, 265"},
+      "version": 1,
+      "name": "Circular orbital speed",
+      "equation": "v = sqrt(mu / r)",
+      "inputs": [
+        {"id": "mu", "unit": "m**3/s**2", "dimension": "[length] ** 3 / [time] ** 2"},
+        {"id": "radius", "unit": "m", "dimension": "[length]"},
+        {"id": "central_body_radius", "unit": "m", "dimension": "[length]", "optional": true}
+      ],
+      "outputs": [{"id": "speed", "unit": "m/s", "dimension": "[length] / [time]"}],
+      "assumptions": ["Newtonian two-body motion with a spherical central body and no perturbations.", "The orbit is circular. Speed is measured relative to the central body."],
+      "applicability": ["Positive gravitational parameter and orbital radius.", "Radius is measured from the center, outside the central body."],
+      "sources": [
+        {"author": "Bryan Weber", "title": "Orbital Mechanics & Astrodynamics", "locator": "The Orbit Equation, Circular Orbits, Eq. 131", "url": "https://orbital-mechanics.space/the-orbit-equation/circular-orbits/", "version_url": "https://github.com/bryanwweber/orbital-mechanics-notes/blob/540b3216e4fbbd46c5850d12ebd3b9814dd518d4/chapters/the-orbit-equation/circular-orbits.md", "accessed": "2026-11-28"}
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "escape_speed",
+      "evidence": {"numerical_test": "tests/test_orbital_module.py::test_escape_against_work_to_infinity", "published_test": "tests/test_orbital_references.py::test_escape_openstax_worked_example", "published_source": "OpenStax, University Physics Vol. 1, §13.3, Example 13.7"},
+      "version": 1,
+      "name": "Parabolic escape speed",
+      "equation": "v_escape = sqrt(2 * mu / r)",
+      "inputs": [
+        {"id": "mu", "unit": "m**3/s**2", "dimension": "[length] ** 3 / [time] ** 2"},
+        {"id": "radius", "unit": "m", "dimension": "[length]"},
+        {"id": "central_body_radius", "unit": "m", "dimension": "[length]", "optional": true}
+      ],
+      "outputs": [{"id": "speed", "unit": "m/s", "dimension": "[length] / [time]"}],
+      "assumptions": ["Isolated Newtonian two-body system.", "Parabolic escape, with zero asymptotic speed.", "No atmosphere, rotation correction or external gravitational forces."],
+      "applicability": ["Positive gravitational parameter and radius measured from the center.", "The trajectory must clear the central body."],
+      "sources": [
+        {"author": "Bryan Weber", "title": "Orbital Mechanics & Astrodynamics", "locator": "The Orbit Equation, Parabolic Trajectories, Eqs. 154–155", "url": "https://orbital-mechanics.space/the-orbit-equation/parabolic-trajectories/", "version_url": "https://github.com/bryanwweber/orbital-mechanics-notes/blob/540b3216e4fbbd46c5850d12ebd3b9814dd518d4/chapters/the-orbit-equation/parabolic-trajectories.md", "accessed": "2026-11-28"}
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "vis_viva",
+      "evidence": {"numerical_test": "tests/test_orbital_module.py::test_vis_viva_against_integrated_speed_and_energy", "published_test": "tests/test_orbital_references.py::test_vis_viva_curtis_worked_example", "published_source": "Curtis, 1st ed., Example 2.5, pp. 61–62"},
+      "version": 1,
+      "name": "Vis-viva for bound orbits",
+      "equation": "epsilon = v^2/2 - mu/r = -mu/(2*a); v = sqrt(mu*(2/r - 1/a))",
+      "inputs": [
+        {"id": "mu", "unit": "m**3/s**2", "dimension": "[length] ** 3 / [time] ** 2"},
+        {"id": "radius", "unit": "m", "dimension": "[length]"},
+        {"id": "semi_major_axis", "unit": "m", "dimension": "[length]"},
+        {"id": "central_body_radius", "unit": "m", "dimension": "[length]", "optional": true}
+      ],
+      "outputs": [
+        {"id": "speed", "unit": "m/s", "dimension": "[length] / [time]"},
+        {"id": "specific_energy", "unit": "m**2/s**2", "dimension": "[length] ** 2 / [time] ** 2"}
+      ],
+      "assumptions": ["Conservative Newtonian two-body motion.", "Energy is per unit mass and speed is relative to the central body."],
+      "applicability": ["Bound circular or elliptical orbits with positive mu and semimajor axis.", "Radius from the center satisfies 0 < r < 2a. Inputs describe a point outside the central body.", "The numerical check uses an ellipse with the stated semimajor axis and the supplied radius as an apsis."],
+      "sources": [
+        {"author": "Bryan Weber", "title": "Orbital Mechanics & Astrodynamics", "locator": "Constants of Orbital Motion, Energy Is Conserved In Orbital Motion, Eq. 95", "url": "https://orbital-mechanics.space/constants-of-orbital-motion/energy-is-conserved-in-orbital-motion/", "version_url": "https://github.com/bryanwweber/orbital-mechanics-notes/blob/540b3216e4fbbd46c5850d12ebd3b9814dd518d4/chapters/constants-of-orbital-motion/energy-is-conserved-in-orbital-motion.md", "accessed": "2026-11-28"},
+        {"author": "Bryan Weber", "title": "Orbital Mechanics & Astrodynamics", "locator": "The Orbit Equation, Elliptical Orbits, Specific Energy, Eq. 144", "url": "https://orbital-mechanics.space/the-orbit-equation/elliptical-orbits/#specific-energy", "version_url": "https://github.com/bryanwweber/orbital-mechanics-notes/blob/540b3216e4fbbd46c5850d12ebd3b9814dd518d4/chapters/the-orbit-equation/elliptical-orbits.md", "accessed": "2026-11-28"},
+        {"author": "Howard D. Curtis", "title": "Orbital Mechanics for Engineering Students", "edition": "1st edition, Elsevier Butterworth-Heinemann, 2005", "locator": "Chapter 2, §2.5, pp. 50–51, Eq. 2.47; §2.7, p. 59, Eqs. 2.70–2.71", "url": "https://www.hlevkin.com/hlevkin/90MathPhysBioBooks/Mechanics/Curtis_OrbitamMechForEngineeringStudents.pdf", "accessed": "2026-11-28", "kind": "print"}
+      ],
+      "status": "cross-checked"
+    },
+    {
+      "id": "orbital_period",
+      "evidence": {"numerical_test": "tests/test_orbital_module.py::test_period_against_one_full_integrated_revolution", "published_test": "tests/test_orbital_references.py::test_orbital_period_curtis_worked_example", "published_source": "Curtis, 1st ed., Example 2.5(f), pp. 61–62"},
+      "version": 1,
+      "name": "Keplerian orbital period",
+      "equation": "T = 2*pi*sqrt(a^3/mu)",
+      "inputs": [
+        {"id": "mu", "unit": "m**3/s**2", "dimension": "[length] ** 3 / [time] ** 2"},
+        {"id": "semi_major_axis", "unit": "m", "dimension": "[length]"},
+        {"id": "eccentricity", "unit": "dimensionless", "dimension": "dimensionless"},
+        {"id": "central_body_radius", "unit": "m", "dimension": "[length]", "optional": true}
+      ],
+      "outputs": [{"id": "period", "unit": "s", "dimension": "[time]"}],
+      "assumptions": ["Bound Newtonian two-body orbit with no perturbations.", "Eccentricity specifies the orbit used by the numerical check."],
+      "applicability": ["Positive gravitational parameter and semimajor axis.", "Eccentricity must satisfy 0 <= e < 1. The entire orbit is outside the central body."],
+      "sources": [
+        {"author": "Bryan Weber", "title": "Orbital Mechanics & Astrodynamics", "locator": "The Orbit Equation, Elliptical Orbits, Period, Eq. 148", "url": "https://orbital-mechanics.space/the-orbit-equation/elliptical-orbits/#period", "version_url": "https://github.com/bryanwweber/orbital-mechanics-notes/blob/540b3216e4fbbd46c5850d12ebd3b9814dd518d4/chapters/the-orbit-equation/elliptical-orbits.md", "accessed": "2026-11-28"}
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "hohmann_transfer",
+      "evidence": {"numerical_test": "tests/test_orbital_module.py::test_hohmann_against_integrated_half_ellipse", "published_test": "tests/test_orbital_references.py::test_hohmann_curtis_worked_example", "published_source": "Curtis, 1st ed., Example 6.3(k)–(l), pp. 265–268"},
+      "version": 1,
+      "name": "Two-impulse Hohmann transfer",
+      "equation": "a_t = (r1 + r2)/2; v_c(r) = sqrt(mu/r); v_t(r) = sqrt(mu*(2/r - 1/a_t)); dv1 = v_t(r1) - v_c(r1); dv2 = v_c(r2) - v_t(r2); total = abs(dv1) + abs(dv2); t = pi*sqrt(a_t^3/mu)",
+      "inputs": [
+        {"id": "mu", "unit": "m**3/s**2", "dimension": "[length] ** 3 / [time] ** 2"},
+        {"id": "departure_radius", "unit": "m", "dimension": "[length]"},
+        {"id": "arrival_radius", "unit": "m", "dimension": "[length]"},
+        {"id": "central_body_radius", "unit": "m", "dimension": "[length]", "optional": true}
+      ],
+      "outputs": [
+        {"id": "departure_delta_v", "unit": "m/s", "dimension": "[length] / [time]"},
+        {"id": "arrival_delta_v", "unit": "m/s", "dimension": "[length] / [time]"},
+        {"id": "total_delta_v", "unit": "m/s", "dimension": "[length] / [time]"},
+        {"id": "transfer_time", "unit": "s", "dimension": "[time]"}
+      ],
+      "assumptions": ["Coplanar, co-directional circular orbits around the same body.", "Two instantaneous tangential impulses.", "Newtonian two-body coast without perturbations.", "Positive signed impulses accelerate along the motion. Negative values brake."],
+      "applicability": ["Positive gravitational parameter and both radii measured from the center.", "Both circular orbits and the transfer ellipse are outside the central body.", "Equal radii denote no maneuver. Both impulses, the total and the elapsed transfer time are then zero."],
+      "sources": [
+        {"author": "Bryan Weber", "title": "Orbital Mechanics & Astrodynamics", "locator": "Orbital Maneuvers, Hohmann Transfer, Eqs. 328–334", "url": "https://orbital-mechanics.space/orbital-maneuvers/hohmann-transfer/", "version_url": "https://github.com/bryanwweber/orbital-mechanics-notes/blob/540b3216e4fbbd46c5850d12ebd3b9814dd518d4/chapters/orbital-maneuvers/hohmann-transfer.md", "accessed": "2026-11-28"},
+        {"author": "Howard D. Curtis", "title": "Orbital Mechanics for Engineering Students", "edition": "1st edition, Elsevier Butterworth-Heinemann, 2005", "locator": "Chapter 6, §6.3, pp. 257–258, Fig. 6.2; half period from Chapter 2, §2.7, Eq. 2.73", "url": "https://www.hlevkin.com/hlevkin/90MathPhysBioBooks/Mechanics/Curtis_OrbitamMechForEngineeringStudents.pdf", "accessed": "2026-11-28", "kind": "print"}
+      ],
+      "status": "cross-checked"
+    }
+  ]
+}

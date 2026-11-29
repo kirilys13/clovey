@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="ribbon-title ribbon-description">
+  <title id="ribbon-title">clovey — ribbon</title>
+  <desc id="ribbon-description">A folded strip of surface rises through two arrowed coordinate axes.</desc>
+  <defs>
+    <mask id="ribbon-axis-clearance" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <path fill="white" d="M0 0H64V64H0Z"/>
+      <path d="M5.5 33H55.8M32 57V8.5" fill="none" stroke="black" stroke-width="8" stroke-linecap="round"/>
+      <path d="M60.5 33L50.5 27V39ZM32 3.8L26 13.8H38Z" fill="black" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g mask="url(#ribbon-axis-clearance)">
+    <path fill="#287566" d="M8 37C17 46 26 46 35 33C43 22 48 16 56 20L57 31C50 27 45 32 38 42C27 56 16 56 8 49Z"/>
+  </g>
+  <path d="M5.5 33H55.8M32 57V8.5" fill="none" stroke="#263350" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M60.5 33L50.5 27V39ZM32 3.8L26 13.8H38Z" fill="#263350"/>
+</svg>

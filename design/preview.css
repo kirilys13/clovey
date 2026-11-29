@@ -1,0 +1,219 @@
+@font-face {
+  font-family: Inter;
+  src: url("fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--color-canvas); }
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  font: var(--type-weight-body) var(--type-size-body)/var(--type-line-body) var(--type-family);
+}
+
+img { display: block; }
+h1, h2, h3, p { margin: 0; }
+
+.sheet {
+  width: min(100% - 4rem, 76rem);
+  margin-inline: auto;
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.sheet-header, .section-heading, .study-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.sheet-header {
+  margin-block-end: var(--space-4);
+  font-size: var(--type-size-caption);
+  font-weight: var(--type-weight-label);
+  color: var(--color-muted);
+}
+
+.motion-control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.125rem;
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-text);
+  border: 1px solid var(--color-control-outline);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+.motion-control input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--color-focus); }
+.motion-control:focus-within { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.reduced-motion-note { display: none; }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 0.75fr;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: clamp(17rem, 28vw, 25rem);
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 5.5vw, 5rem);
+  background: radial-gradient(ellipse at 76% 50%, var(--color-field-glow) 0, var(--color-surface) 55%);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-large);
+}
+
+.hero h1 {
+  color: var(--color-accent);
+  font-size: clamp(3.25rem, 9vw, 8rem);
+  font-weight: var(--type-weight-display);
+  line-height: var(--type-line-display);
+  letter-spacing: -0.035em;
+}
+
+.hero-copy > p {
+  margin-block-start: var(--space-3);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: var(--color-muted);
+}
+
+.hero-mark { display: grid; place-items: center; }
+
+.hero-mark img {
+  width: min(100%, 14.5rem);
+  height: auto;
+  filter: drop-shadow(0 12px 20px var(--color-canvas));
+}
+
+.field-grid {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(78%, 52rem);
+  height: 100%;
+  fill: none;
+  stroke: var(--color-mark-surface);
+  stroke-width: 1.05;
+  opacity: 0.25;
+  mask-image: linear-gradient(90deg, transparent 5%, #000 58%, #000 80%, transparent);
+}
+
+.field-grid g + g { stroke: var(--color-muted); opacity: 0.68; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet:has(#grid-motion:checked) .field-grid {
+    animation: grid-pulse var(--motion-duration) var(--motion-ease) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-control { display: none; }
+  .reduced-motion-note { display: block; }
+}
+
+@keyframes grid-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.42; }
+}
+
+.logo-section, .theme-section { margin-block-start: var(--space-7); }
+.section-heading { margin-block-end: var(--space-4); align-items: baseline; }
+
+.section-heading h2 {
+  color: var(--color-accent);
+  font-size: var(--type-size-title);
+  font-weight: var(--type-weight-title);
+  letter-spacing: -0.025em;
+}
+
+.section-heading p, .study > p, .sample-caption {
+  color: var(--color-muted);
+  font-size: var(--type-size-caption);
+}
+
+.studies, .theme-pair { display: grid; gap: var(--space-4); }
+.studies { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.active-studies .studies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.theme-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.study, .theme-sample {
+  padding: var(--space-4);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.study-heading h3, .theme-sample h3 { font-size: 1.125rem; font-weight: var(--type-weight-title); }
+.study > p { margin-block: var(--space-1) var(--space-4); }
+.selection { font-size: var(--type-size-caption); color: var(--color-focus); }
+
+.logo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+
+.logo-demo {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-2);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-small);
+  background: var(--color-canvas);
+}
+
+.logo-demo > img { max-width: 100%; height: auto; }
+.logo-mini { display: flex; gap: var(--space-3); }
+
+.theme-sample { padding: var(--space-5); }
+
+.number-sample {
+  font-size: clamp(2rem, 6vw, var(--type-size-display));
+  line-height: var(--type-line-display);
+  font-weight: var(--type-weight-display);
+  font-variant-numeric: var(--type-numerals);
+  letter-spacing: -0.025em;
+  color: var(--color-accent);
+  margin-block: var(--space-3) var(--space-1);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  margin-block-start: var(--space-5);
+  font-size: var(--type-size-caption);
+  color: var(--color-muted);
+}
+
+.swatches i {
+  display: block;
+  margin-block-end: var(--space-1);
+  height: 0.75rem;
+  border: 1px solid var(--color-outline);
+  border-radius: 0.25rem;
+}
+
+.swatch-canvas { background: var(--color-canvas); }
+.swatch-raised { background: var(--color-raised); }
+.swatch-accent { background: var(--color-accent); }
+.swatch-focus { background: var(--color-focus); }
+
+@media (max-width: 54rem) {
+  .studies, .active-studies .studies { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 36rem) {
+  .sheet { width: calc(100% - 2rem); padding-block: var(--space-4) var(--space-7); }
+  .hero { grid-template-columns: 1fr; justify-items: start; gap: var(--space-5); }
+  .hero-mark { width: 8rem; justify-self: end; }
+  .field-grid { width: 100%; }
+  .theme-pair { grid-template-columns: 1fr; }
+}

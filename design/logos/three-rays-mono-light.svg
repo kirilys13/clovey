@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="three-rays-title three-rays-description">
+  <title id="three-rays-title">cloveY — three-rays</title>
+  <desc id="three-rays-description">Three open isometric rays frame a dotted lowercase i.</desc>
+  <path d="M9 28.72L20.5 35.36M55 28.72L43.5 35.36M32 43V57" fill="none" stroke="#202436" stroke-width="7" stroke-linecap="round"/>
+  <rect x="27.5" y="24" width="9" height="23" rx="2" fill="#202436"/>
+  <circle cx="32" cy="11" r="6.5" fill="#202436"/>
+</svg>

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "constants": [
+    {
+      "id": "earth_gm",
+      "name": "Earth geocentric gravitational parameter",
+      "value": 398600435507000,
+      "unit": "m**3/s**2",
+      "dimension": "[length] ** 3 / [time] ** 2",
+      "year": 2021,
+      "time_scale": "TDB-compatible DE440 parameter",
+      "note": "Earth row only. Converted from 398600.435507 km^3/s^2.",
+      "source": {"author": "NASA JPL Solar System Dynamics", "title": "Astrodynamic Parameters", "locator": "Planetary Masses, DE440, Earth row; Park et al. (2021), Table 2, p. 5", "url": "https://ssd.jpl.nasa.gov/astro_par.html#planetary-masses", "version_url": "https://ssd.jpl.nasa.gov/doc/Park.2021.AJ.DE440.pdf#page=5", "accessed": "2026-11-29"}
+    },
+    {
+      "id": "earth_equatorial_radius",
+      "name": "WGS 84 Earth equatorial radius",
+      "value": 6378137,
+      "unit": "m",
+      "dimension": "[length]",
+      "year": 2014,
+      "time_scale": "Not applicable to a defining ellipsoid length",
+      "note": "Equatorial semimajor axis of the reference ellipsoid. Its use as a spherical reference is an explicit simplification.",
+      "source": {"author": "National Geospatial-Intelligence Agency", "title": "Department of Defense World Geodetic System 1984", "locator": "NGA.STND.0036 v1.0.0 (2014), Table 3.1, semimajor axis", "url": "https://earth-info.nga.mil/index.php?action=wgs84&dir=wgs84", "version_url": "https://w3.uch.edu.tw/ccchang50/NGA.STND.0036_1.0.0_WGS84.pdf", "accessed": "2026-11-29"}
+    },
+    {
+      "id": "standard_gravity",
+      "name": "Conventional standard acceleration of gravity",
+      "value": 9.80665,
+      "unit": "m/s**2",
+      "dimension": "[length] / [time] ** 2",
+      "year": 1901,
+      "time_scale": "Not applicable to a conventional conversion factor",
+      "note": "Exact SI conversion of 980.665 cm/s^2. Used to turn specific impulse in seconds into effective exhaust velocity.",
+      "source": {"author": "General Conference on Weights and Measures", "title": "Declaration 2 of the 3rd CGPM", "locator": "1901 proceedings, p. 70, declaration 3", "url": "https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2", "version_url": "https://doi.org/10.59161/CGPM1901DECL2E", "accessed": "2026-11-28"}
+    }
+  ]
+}

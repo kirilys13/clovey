@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="axis-title axis-description">
+  <title id="axis-title">clovey — axis</title>
+  <desc id="axis-description">A dotted lowercase i forms the vertical line through two diagonal axes.</desc>
+  <path d="M9 52L32 38.72L55 52" fill="none" stroke="#287566" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="27" y="24" width="10" height="31" rx="2" fill="#263350"/>
+  <circle cx="32" cy="11" r="6.5" fill="#263350"/>
+</svg>

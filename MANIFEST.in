@@ -1,0 +1,7 @@
+recursive-include docs *.md
+recursive-include design *.css *.html *.json *.md *.png *.py *.svg *.txt *.woff2
+recursive-include tests *.py
+include tools/wddm_probe.py
+include conftest.py
+include README.ru.md CONTRIBUTING.md SECURITY.md
+recursive-include packaging *.nsi *.ps1 *.py *.spec *.md *.txt *.zip

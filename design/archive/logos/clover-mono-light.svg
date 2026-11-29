@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="clover-title clover-description">
+  <title id="clover-title">clovey — clover</title>
+  <desc id="clover-description">Four curved quadrants surround two arrowed coordinate axes.</desc>
+  <defs>
+    <mask id="clover-axis-clearance" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <path fill="white" d="M0 0H64V64H0Z"/>
+      <path d="M6 32H55.5M32 57.5V8" fill="none" stroke="black" stroke-width="8" stroke-linecap="round"/>
+      <path d="M60 32L50.5 26V38ZM32 3.5L26 13H38Z" fill="black" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g mask="url(#clover-axis-clearance)">
+    <path fill="#202436" d="M26 27C17 28 9 25 9 18C9 13 13 10 17 11C19 12 21 13 22 15C23 12 26 12 28 14C31 17 29 23 26 27Z
+M38 26C36 18 39 10 44 9C47 8 50 10 50 13C54 12 57 15 55 20C53 25 45 29 38 26Z
+M27 38C29 46 26 52 21 55C17 58 13 56 13 51C8 51 6 47 9 43C12 39 20 36 27 38Z
+M38 37C45 35 53 37 55 42C57 46 54 50 50 50C50 55 46 57 42 54C38 50 36 44 38 37Z"/>
+  </g>
+  <path d="M6 32H55.5M32 57.5V8" fill="none" stroke="#202436" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M60 32L50.5 26V38ZM32 3.5L26 13H38Z" fill="#202436"/>
+</svg>

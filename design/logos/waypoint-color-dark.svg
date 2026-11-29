@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="waypoint-title waypoint-description">
+  <title id="waypoint-title">cloveY — waypoint</title>
+  <desc id="waypoint-description">Two diagonal rays lead toward the dot of a lowercase i at the projected origin.</desc>
+  <path d="M7 6.57L18 12.92M57 6.57L46 12.92" fill="none" stroke="#74C7B8" stroke-width="7" stroke-linecap="round"/>
+  <rect x="27" y="34.5" width="10" height="23.5" rx="2" fill="#F4ECDB"/>
+  <circle cx="32" cy="21" r="6.75" fill="#F4ECDB"/>
+</svg>

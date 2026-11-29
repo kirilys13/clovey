@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="saddle-title saddle-description">
+  <title id="saddle-title">clovey — saddle</title>
+  <desc id="saddle-description">Two arrowed coordinate axes cross a warped grid.</desc>
+  <defs>
+    <mask id="saddle-axis-clearance" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <path fill="white" d="M0 0H64V64H0Z"/>
+      <path d="M6.5 46.5L54.2 18.9M45.4 56L18 8.5" fill="none" stroke="black" stroke-width="8" stroke-linecap="round"/>
+      <path d="M59 16.1L47.1 16.1L53 26.3ZM15.3 3.8L15.3 15.7L25.5 9.8Z" fill="black" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g mask="url(#saddle-axis-clearance)">
+    <path fill="none" stroke="#EDF0F6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"
+d="M8.5 24C17 18 22 11.5 30 13C39 14.5 43 20 55 12.5L54 39C46 46 40 50.5 33 49C26 47.5 20 43.5 10 50.5ZM9.3 37C19 30 24 27.5 32 30C40 32.5 46 33 54.5 26"/>
+  </g>
+  <path d="M6.5 46.5L54.2 18.9M45.4 56L18 8.5" fill="none" stroke="#EDF0F6" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M59 16.1L47.1 16.1L53 26.3ZM15.3 3.8L15.3 15.7L25.5 9.8Z" fill="#EDF0F6"/>
+</svg>

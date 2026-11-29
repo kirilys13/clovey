@@ -1,0 +1,25 @@
+cloveY
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Third-party components retain their respective licenses.
+
+- Inter 4.1 font software by the Inter Project Authors is redistributed in
+  WOFF2 and TTF form under the SIL Open Font License 1.1. The upstream
+  copyright and license texts accompany both files in design/fonts/ and
+  clovey/desktop_assets/.
+- The optional Windows desktop uses Qt Base and Qt SVG, the Russian Qt Base
+  translation, PySide6 Essentials and Shiboken6 6.11.2 under the LGPLv3
+  option. The installer carries the LGPLv3 and GPLv3 texts, upstream notices,
+  corresponding source links and library replacement information. See
+  packaging/QT-SOURCES.md and packaging/licenses/.
+- Pint, flexcache, flexparser, SymPy, NumPy, SciPy, psutil and nvidia-ml-py
+  use BSD-style licenses. NumPy and SciPy wheels have further notices for
+  code they bundle. The Windows installer copies the notices for the Pint
+  dependencies it includes.
+- CPython and typing-extensions use PSF license terms. jsonschema,
+  platformdirs, setuptools and the optional llama-cpp-python use MIT terms.
+  Hypothesis uses MPL-2.0. Build tools have their own terms.
+
+Upstream license references, exact dependency versions and distribution
+conditions are documented in docs/DEPENDENCIES.md. This NOTICE supplements
+the component notices distributed with the font, wheels and Windows bundle.
